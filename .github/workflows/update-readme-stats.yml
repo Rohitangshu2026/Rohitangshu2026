@@ -14,8 +14,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Create profile folder if missing
         run: mkdir -p profile
@@ -24,22 +22,18 @@ jobs:
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: stats
-          options: |
-            username: ${{ github.repository_owner }}
-            show_icons: true
-            theme: tokyonight
-            hide_border: true
+          token: ${{ secrets.GH_STATS_TOKEN }}
+          fail_on_error: true
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&count_private=true&theme=github_dark&bg_color=0d1117&title_color=00d4aa&icon_color=1f6feb&hide_border=true&card_width=420
           path: profile/github-stats.svg
 
       - name: Generate Top Languages Card
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: top-langs
-          options: |
-            username: ${{ github.repository_owner }}
-            layout: compact
-            theme: tokyonight
-            hide_border: true
+          token: ${{ secrets.GH_STATS_TOKEN }}
+          fail_on_error: true
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&theme=github_dark&bg_color=0d1117&title_color=00d4aa&hide_border=true&card_width=320
           path: profile/top-langs.svg
 
       - name: Commit changes
